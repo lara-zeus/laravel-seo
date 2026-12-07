@@ -1,392 +1,162 @@
-# Laravel SEO
+<h1 align="center">Lara Zeus Laravel SEO</h1>
 
-# This is a fork from [laravel-seo](https://github.com/archtechx/laravel-seo)
+<h3 align="center">Simple and extensible package for managing SEO meta tags, OpenGraph, and Twitter cards in Laravel.</h3>
+
+<p align="center">
+  <a href="https://demo.larazeus.com">Live Demo</a>
+  ·
+  <a href="https://larazeus.com/docs/laravel-seo">Documentation</a>
+  ·
+  <a href="https://discord.com/channels/883083792112300104">Discord</a>
+  ·
+  <a href="https://github.com/lara-zeus/laravel-seo/issues">Report Issue</a>
+</p>
 
 <p align="center">
 
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/lara-zeus/core.svg?color=yellow&style=flat-square&label=Zeus-Core&logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAABqxJREFUWEe9V3tQVGUU/313X3fZB4q7i2IqSlIqAQX5aHz2QBFWcAoqEhR72BSpafZwSpkxx9c0mdnDUgzxiaYosGTaQDqTqTAmPipfY6aju4sB7cIul7v3a+4FVpZdBMrp/LXfd875nd853znfd5fgfxR7sWq1QHE1dFrT521hyf8V316iXkhB3+Wpe1CYGY33nEDlBigG9GfzACwNTXZfaZ+YdT87g2GQD2C50exe0l53TypAyyG3O9ntANIIIfuNya7UtiDWEtVkQkkxAA8VZOGhKQ3We0qgJbh6O0DT7gDTJJO5yVJzIOhRgQjlADQANprM7pc7Hnm3KxCWnzxQIHSUAAwDEYYAJFRBheAt2irDQwrH0A7Al067dNkxasdeAEYA1OMRovqlcud7QoAYv5k6jiE0jRKSDILwNudnwx/HcP1AaC8uxGSVPWAfc5RASaikqxPkRyNTnOMDGfpV4L7CNHWTy/kiYcgbACI7OqUNmoTl8XMQrNai9sho8H9XdzlIsx2xOMH3rqaErLWrNNuQvpsLOAWG/KRJDEO3AegXCHW8IRq7p6xAre1HaJXBaK79GYCA5ppycNYS2DxKmGRebAniPK9FunNke7grVKDP2GeWnRI3fSoQuiVx/oMyx8cOKsd1GuTD4TFDFPZOXonmhktQaAaj9lgStJHvQWmYKJ4wTp3OxdNnT6BAW4VIeYPX9x3ncJTyfX2wKCXp9qzS3X4EjAVTs9erT+cFM83IboiDp5XfA7qB2PfUCujAQS4ncJxbBJmyD+TBcVAanwCjCpUCPHvofdy0H8EOXaV0/jc9KiQ6xoAH40NA8JDkmlmlpX4EPt0TkZquurFPLMvaxsHYyA2WHEfoB+BgQi6o8xyITAfecQbO6hywAzKhi/lKsvnLXY+YvVngBB6zlVexIOgK1jRGIJ8b5HeaDC+MvJX93Uk/ArYSdhco0kVFMyXIcMThgqDDSvU5JAUroHt4M5zVr4N6XBA4O/o8/isYtqVdfrheiYyKpdJvBhTr1NV41zUCTsg7EqAcrwypyy6q8yFwq0QZxQjMaZA79brEB+GyR+M/aowS+ke2QtXX7AX/4fpJZFTketciCcG3xdp0f9gyLd6R9jah9YCqiBCS0tVMEZkG+vgdUBqf8jG1u2oR/W0WBAhdQeywZVoy2owkAtb9ymhCmFPts+8M5VovM+LGFkpqQRDAMHcabFb5MpTdEEezc6GEvmifUSY+WpJIBGzF7E6xicXfHgrHT3yIbpziLz+UI1wIFrhiUWH+GoP1YeA9PC7W/YlhfVqa9ULdNTxhmQtOaO6MAc+oaNit9DLv9UlqipUPCpQ515q9UwY+YXzdhHVF+uPxwQzvBRKDz2+MBgcGL0WasXzkq5Ju++8HkTJkPDQKtbTO+7UY71V9GZAAodRizSpLaq8k1gPsFkKQSYEmGUGyIdl92Lg1cfZzihubPgi6INke5UIwrzW4uNbIWFRN34zerB62xlp8eqYQy0bN8eIuOfEVNlzY70dCEGCumWkp8SFgK2abxXMQPEJ6aCq3T1SGb57INsnUl3bpT/av8SgwtzFGyry9LIrKwFuxL0hby6ry8FDvCKQOmSCtKaXS3me/iY+hV87YZlhiQNDyQrUKsRWzHoZilmGau6C9wpQ/dU6EvOHLmwKLRsj8sumt1KFyeh60iiDUNznxZOlc5E/8AMNDWvpBlILfy7C4akNrT9Dptsyyoo5AxFasyjGZm9b7RShMk5maGioBxPrpWjcWR2dhXrTUu9h58RBWV2+DZcpH6Kvp43U5e/sy3jy29uBh8/opgXDu+kFi+CYhjshkxwiIIpCzWIUTqZugV2qksqcdWowadz32JqxECKtvcaG4BqfjEaLX3+4xAdHBtDXxbVCyqrMqvBX1PBbFzpDU1xy3MKk0B+Gavtj15IcwsL2a4eYnkCDFsc78u/NJRkwFSYUAfSYQiFauxvGUjTCoe3mPYt7xtRiiDcP6UQsXx4cNW9FZcHG/OwRwX+EYNefu9T0IGRsIbOb9iVg9Osereu3oGnz7R/kB22XX08ituHOZBHDuFgHRL2Rrol4uoDQQCRlhcDhxnXcCbjvrv4jfk7rganaF+27Zd7sCbSChWxI0FPJtIPB7tEYbRqBo8ioP4elCopR90lXgNn23K+AFzAVjipgq/rt5H/C5ILicoakzl4x+RXxXui09J9AKbcyfMpYQZhOI9OV8ivKYbc+2/NLtyK2G/5qA6C9e2S7CJlivui1dNdt/GcOeJtUj+38A0AtnP38rDrUAAAAASUVORK5CYII=)](https://packagist.org/packages/lara-zeus/core)
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/lara-zeus/laravel-seo.svg?style=flat-square)](https://packagist.org/packages/lara-zeus/laravel-seo)
-[![Tests](https://img.shields.io/github/actions/workflow/status/lara-zeus/laravel-seo/run-tests.yml?label=tests&style=flat-square&branch=1.x)](https://github.com/lara-zeus/laravel-seo/actions?query=workflow%3Arun-tests+branch%3A1.x)
-[![Code Style](https://img.shields.io/github/actions/workflow/status/lara-zeus/laravel-seo/fix-php-code-style-issues.yml?label=code-style&flat-square)](https://github.com/lara-zeus/laravel-seo/actions?query=workflow%3Afix-php-code-style-issues+branch%3A1.x)
+[![Tests](https://img.shields.io/github/actions/workflow/status/lara-zeus/laravel-seo/run-tests.yml?label=tests&style=flat-square&branch=2.x)](https://github.com/lara-zeus/laravel-seo/actions?query=workflow%3Arun-tests+branch%3A2.x)
+[![Code Style](https://img.shields.io/github/actions/workflow/status/lara-zeus/laravel-seo/fix-php-code-style-issues.yml?label=code-style&style=flat-square&branch=2.x)](https://github.com/lara-zeus/laravel-seo/actions?query=workflow%3Afix-php-code-style-issues+branch%3A2.x)
 [![Total Downloads](https://img.shields.io/packagist/dt/lara-zeus/laravel-seo.svg?style=flat-square)](https://packagist.org/packages/lara-zeus/laravel-seo)
-[![Total Downloads](https://img.shields.io/github/stars/lara-zeus/laravel-seo?style=flat-square)](https://github.com/lara-zeus/laravel-seo)
+[![Total Stars](https://img.shields.io/github/stars/lara-zeus/laravel-seo?style=flat-square)](https://github.com/lara-zeus/laravel-seo)
+[![Plumb score](https://plumbphp.dev/badges/lara-zeus/laravel-seo/composite.svg)](https://plumbphp.dev/lara-zeus/laravel-seo)
 
 </p>
 
-This is a simple and extensible package for improving SEO via meta tags, such as OpenGraph tags.
+<p align="center">
+  <em>If you find Laravel SEO useful, please consider giving it a star ⭐</em>
+</p>
 
-By default, it uses `<title>` and OpenGraph tags. It also ships with a Twitter extension. You're, of course, free to write your own extensions as needed.
+---
 
-**Features**:
-- Setting SEO tags from PHP
-- Setting SEO tags from Blade
-- Integration with [Flipp](https://useflipp.com) and [Previewify](https://previewify.app), to automatically generate cover images
-- Custom extension support
-- Expressive & simple API
-- Customizable views
+## Table of Contents
 
-Example usage:
+- [Overview](#overview)
+- [Support Filament](#support-filament)
+- [Features](#features)
+- [Compatibility & Requirements](#compatibility--requirements)
+- [Quick Start](#quick-start)
+- [Testing & Quality Checks](#testing--quality-checks)
+- [Support & Community](#support--community)
+- [Contributing & Security](#contributing--security)
+- [Credits & License](#credits--license)
+
+---
+
+## Overview
+
+**Lara Zeus Laravel SEO** is a fork of [archtechx/laravel-seo](https://github.com/archtechx/laravel-seo) maintained by Lara Zeus. It provides a simple and extensible API for managing `<title>`, OpenGraph, Twitter card meta tags, favicons, and social cover images in Laravel.
+
+---
+
+## Support Filament
+
+<a href="https://github.com/sponsors/danharrin">
+  <img alt="Sponsor Filament" src="https://larazeus.com/images/filament-sponsor-banner.webp" />
+</a>
+
+---
+
+## Features
+
+- **PHP & Blade API** — Set SEO tags from PHP using `seo()` or directly inside Blade views with `@seo`.
+- **OpenGraph & Twitter Cards** — Ships with `<title>`, OpenGraph tags, and an optional Twitter card extension.
+- **Social Cover Images** — Built-in integration with [Flipp](https://useflipp.com) and [Previewify](https://previewify.app).
+- **Favicons & Modifiers** — Generate favicons with `php artisan seo:generate-favicons`, configure defaults, and transform values with modifiers.
+- **Custom Extensions & Views** — Publish views with `php artisan vendor:publish --tag=seo-views` or register custom Blade component extensions.
+
+---
+
+## Compatibility & Requirements
+
+| Laravel SEO Version | Laravel Version |
+| :--- | :--- |
+| `v2.x` | `v12.x - v13.x` |
+
+- **PHP**: `^8.2`
+
+---
+
+## Quick Start
+
+> [!TIP]
+> Want a pre-configured starter project? Check out the [Zeus Starter Kit](https://github.com/lara-zeus/zeus).
+
+### 1. Install via Composer
+
+```bash
+composer require lara-zeus/laravel-seo
+```
+
+### 2. Add the Meta Component to Your Layout
+
+Add `<x-seo::meta />` inside your layout's `<head>` tag:
+
+```html
+<head>
+    <x-seo::meta />
+</head>
+```
+
+### 3. Set SEO Tags in PHP or Blade
+
 ```php
 seo()
     ->title($post->title)
     ->description($post->excerpt)
-    ->twitter()
-    ->flipp('blog')
-
-// Adds OpenGraph tags
-// Adds Twitter card tags
-// Generates social image using Flipp and sets it as the cover photo
+    ->twitter();
 ```
 
-## Installation
+Or in Blade:
 
-```sh
-composer require lara-zeus/laravel-seo
+```blade
+@seo(['title' => $post->title, 'description' => $post->excerpt])
 ```
 
-And add the following line to your layout file's `<head>` tag:
+For defaults, modifiers, Flipp/Previewify, and custom extensions, see the **[Full Documentation](https://larazeus.com/docs/laravel-seo)**.
 
-```html
-<x-seo::meta />
+---
+
+## Testing & Quality Checks
+
+To run the test suite, static analysis, and code-style checks locally:
+
+```bash
+# Run Pest test suite
+vendor/bin/pest
+
+# Run PHPStan / Larastan static analysis
+vendor/bin/phpstan analyse
+
+# Check & format code style with Laravel Pint
+vendor/bin/pint
 ```
 
-## Usage
+---
 
-The package can be used from any PHP code, or specifically from Blade using the `@seo` directive.
+## Support & Community
 
-### PHP
+- **Documentation**: [larazeus.com/docs/laravel-seo](https://larazeus.com/docs/laravel-seo)
+- **Live Demo**: [demo.larazeus.com](https://demo.larazeus.com)
+- **Discord**: [Join our Discord server](https://discord.com/channels/883083792112300104)
+- **GitHub Issues**: [Open an issue](https://github.com/lara-zeus/laravel-seo/issues)
+- **Contact**: [larazeus.com/contact-us](https://larazeus.com/contact-us)
 
-Use the `seo()` helper to retrieve the SeoManager instance, on which you can call the following methods:
+---
 
-Available methods:
-```js
-site(string $site)
-url(string $url)
-title(string $title)
-description(string $description)
-image(string $url)
-type(string $type)
-locale(string $locale)
+## Contributing & Security
 
-twitterCreator(string $username)
-twitterSite(string $username)
-twitterTitle(string $title)
-twitterDescription(string $description)
-twitterImage(string $url)
-```
+- **Changelog**: See [CHANGELOG.md](CHANGELOG.md) for recent releases and changes.
+- **Contributing**: See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on submitting pull requests.
+- **Security**: If you discover a security vulnerability, please email `info@larazeus.com` instead of using the public issue tracker.
 
-Example usage:
+---
 
-```php
-seo()->title('foo')->description('bar')
-```
+## Credits & License
 
-### Blade views
+- [Samuel Štancl](https://github.com/archtechx) (Original Author)
+- [Lara Zeus (Ash)](https://github.com/atmonshi)
+- [All Contributors](../../contributors)
 
-You can use the `@seo` directive to call the methods from Blade:
-
-```html
-@seo('title') // Echoes the title
-@seo('title', 'foo') // Sets the title & echoes it
-@seo(['title' => 'foo']) // Sets the title without echoing it
-```
-
-In general, you'll want to use `@seo(['title' => 'foo'])` at the start of a view — to set the values — and `@seo('title')` inside the view if you wish to fetch the value.
-
-That is, if you'll use the helpers in Blade at all. Some apps will only use the PHP helper.
-
-For Twitter, use the `twitter.author` format, e.g. `@seo('twitter.author')`.
-
-### Twitter
-
-By default, no Twitter tags will be included. If you manually enable the extension by calling:
-
-```php
-seo()->twitter();
-```
-
-in a service provider for example, the extension will be enabled.
-
-Once it's enabled, it will copy all default (OpenGraph) values and use them for the Twitter card schema.
-
-When a value is set specifically for Twitter, it will be prioritized over the general fallback values.
-
-```php
-seo()->twitterTitle('About us')
-```
-
-### Favicons
-
-By default, no favicon links will be included. You can manually enable the extension by calling:
-
-```php
-seo()->favicon();
-```
-
-## Generating favicons
-
-To generate favicon, run:
-
-```
-php artisan seo:generate-favicons public/path-to/logo.png
-```
-
-from the artisan console. If no path argument is given we'll fallback to `public/assets/logo.png`.
-
-We'll generate a 32x32px `public/favicon.ico` & `public/favicon.png` icon. This should be sufficient for most cases.
-
-**Please keep in mind that you need to install the [imagick](https://pecl.php.net/package/imagick) php extension and [intervention/image](http://image.intervention.io/) composer package.**
-
-### Defaults
-
-To configure default values, call the methods with the `default` argument:
-
-```php
-seo()
-    ->title(default: 'LaraZeus — Meticulously architected web applications')
-    ->description(default: 'We are a web development agency that ...');
-```
-
-### Extra tags
-
-To add more tags to the document head, you can use the `tag()` and `rawTag()` methods:
-
-```php
-seo()->tag('fb:image', asset('foo'));
-seo()->rawTag('<meta property="fb:url" content="bar">');
-seo()->rawTag('fb_url', '<meta property="fb:url" content="bar">'); // Keyed, allows overrides later on
-```
-
-### Canonical URL
-
-To enable the `og:url` and canonical URL `link` tags, call:
-
-```php
-seo()->withUrl();
-```
-
-This will make the package read from `request()->url()` (the current URL *without* the query string).
-
-If you wish to change the URL, call `seo()->url()`:
-
-```php
-seo()->url(route('products.show', $this->product));
-```
-
-### Locale
-
-To set the `og:locale` property:
-
-```php
-seo()->locale('de_DE');
-```
-
-Expected format is `language_TERRITORY`.
-
-### Modifiers
-
-You may want to modify certain values before they get inserted into the template. For example, you may want to suffix the meta `<title>` with `| LaraZeus` when it has a non-default value.
-
-To do that, simply add the `modify` argument to the method calls like this:
-
-```php
-seo()->title(modify: fn (string $title) => $title . ' | LaraZeus');
-```
-
-You can, of course, combine these with the defaults:
-
-```php
-seo()->title(
-    default: 'LaraZeus — Meticulously architected web applications',
-    modify: fn (string $title) => $title . ' | LaraZeus'
-);
-```
-
-Which will make the package use the default if no title is provided, and if a title is provided using e.g. `seo()->title('Blog')`, it will be modified **right before being inserted into the template**.
-
-### Flipp integration
-
-First, you need to add your Flipp API keys:
-1. Add your API key to the `FLIPP_KEY` environment variable. You can get the key [here](https://useflipp.com/settings/profile/api).
-2. Go to `config/services.php` and add:
-    ```php
-    'flipp' => [
-        'key' => env('FLIPP_KEY'),
-    ],
-    ```
-
-Then, register your templates, for example in `AppServiceProvider`:
-```php
-seo()->flipp('blog', 'v8ywdwho3bso');
-seo()->flipp('page', 'egssigeabtm7');
-```
-
-After that, you can use the templates by calling `seo()->flipp()` like this:
-```php
-seo()->flipp('blog', ['title' => 'Foo', 'content' => 'bar'])`
-```
-
-The call will set the generated image as the OpenGraph and Twitter card images. The generated URLs are signed.
-
-If no data array is provided, the method will use the `title` and `description` from the current SEO config:
-
-```php
-seo()->title($post->title);
-seo()->description($post->excerpt);
-seo()->flipp('blog');
-```
-
-The `flipp()` method also returns a signed URL to the image, which lets you use it in other places, such as blog cover images.
-```php
-<img alt="@seo('title')" src="@seo('flipp', 'blog')">
-```
-
-### Previewify integration
-
-First, you need to add your Previewify API keys:
-1. Add your API key to the `PREVIEWIFY_KEY` environment variable. You can get the key [here](https://previewify.app/app/account).
-2. Go to `config/services.php` and add:
-    ```php
-    'previewify' => [
-        'key' => env('PREVIEWIFY_KEY'),
-    ],
-    ```
-
-Then, register your templates, for example in `AppServiceProvider`:
-```php
-seo()->previewify('blog', 24);
-seo()->previewify('page', 83);
-```
-
-After that, you can use the templates by calling `seo()->previewify()` like this:
-```php
-seo()->previewify('blog', ['title' => 'Foo', 'content' => 'bar'])`
-```
-
-The call will set the generated image as the OpenGraph and Twitter card images. The generated URLs are signed.
-
-If no data array is provided, the method will use the `title` and `description` from the current SEO config:
-
-```php
-seo()->title($post->title);
-seo()->description($post->excerpt);
-seo()->previewify('blog');
-```
-
-The `previewify()` method also returns a signed URL to the image, which lets you use it in other places, such as blog cover images.
-```php
-<img alt="@seo('title')" src="@seo('previewify', 'blog')">
-```
-
-> **Note**
-> The `previewify:` prefix will be automatically prepended to all provided data keys.
-
-## Examples
-
-### Service Provider
-
-This example sets the default state in a service provider's `boot()` method:
-
-```php
-seo()
-    ->site('LaraZeus — Meticulously architected web applications')
-    ->title(
-        default: 'LaraZeus — Meticulously architected web applications',
-        modify: fn (string $title) => $title . ' | LaraZeus'
-    )
-    ->description(default: 'We are a development agency ...')
-    ->image(default: fn () => asset('header.png'))
-    ->flipp('blog', 'o1vhcg5npgfu')
-    ->twitterSite('@larazeus');
-```
-
-### Controller
-
-This example configures SEO metadata from a controller.
-
-```php
-public function show(Post $post)
-{
-    seo()
-        ->title($post->title)
-        ->description(Str::limit($post->content, 50))
-        ->flipp('blog', ['title' => $page->title, 'content' => $page->excerpt]);
-
-    return view('blog.show', compact($post));
-}
-```
-
-### View
-
-This example uses a Blade view that sets global SEO config using the values that are passed to the view.
-
-```html
-@seo(['title' => $page->name])
-@seo(['description' => $page->excerpt])
-@seo(['flipp' => 'content'])
-
-<h1>{{ $page->title }}</h1>
-<p>{{ $page->excerpt }}</p>
-
-<p class="prose">
-    {{ $page->body }}
-</p>
-```
-
-## Customization
-
-This package is completely flexible, and can be customized either by having its views modified (to change the existing templates), or by you developing an extension (to add more templates).
-
-### Views
-
-You can publish the Blade views by running `php artisan vendor:publish --tag=seo-views`.
-
-### Extensions
-
-To use a custom extension, create a Blade *component* with the desired meta tags. The component should read data using `{{ seo()->get('foo') }}` or `@seo('foo')`.
-
-For example:
-
-```php
-<meta name="facebook-title" content="@seo('facebook.foo')">
-```
-
-Once your view is created, register the extension:
-
-```php
-seo()->extension('facebook', view: 'my-component');
-// The extension will use <x-my-component>
-```
-
-To set data for an extension (in our case `facebook`), simply prefix calls with the extension name in camelCase, or use the `->set()` method:
-
-```php
-seo()->facebookFoo('bar');
-seo()->facebookTitle('About us');
-seo()->set('facebook.description', 'We are a web development agency that ...');
-seo(['facebook.description' => 'We are a web development agency that ...']);
-```
-
-To disable an extension, set the second argument in the `extension()` call to false:
-
-```php
-seo()->extension('facebook', false);
-```
-
-## Development
-
-Run all checks locally:
-
-```sh
-./check
-```
-
-Code style will be automatically fixed by php-cs-fixer.
-
-## Versions
-
-| Plugin Version | Filament Version |
-| --- | --- |
-| `v1.x` | `v2.x` |
-| `v2.x` | `v3.x` |
-| `v3.x` | `v3.x` |
-
+Licensed under the **MIT License**. See [LICENSE.md](LICENSE.md) for details.
