@@ -2,6 +2,14 @@
 
 All notable changes to `Laravel SEO` will be documented in this file
 
+## v2.1.1 - 2026-12-09
+
+### What's Changed
+
+* Bump stefanzweifel/changelog-updater-action from 1.12.0 to 1.13.3 by @dependabot[bot] in https://github.com/lara-zeus/laravel-seo/pull/25
+
+**Full Changelog**: https://github.com/lara-zeus/laravel-seo/compare/v2.1.0...v2.1.1
+
 ## v2.0.0 - 2026-04-16
 
 ### What's Changed
